@@ -167,7 +167,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <a class="btn ghost js-discord" href="#" target="_blank" rel="noopener">Obtenir une clé sur Discord</a>
         </div>
         <p class="fine">Windows 10 et 11. Chaque licence est une clé à activer dans l'application, à obtenir sur notre Discord.</p>
-        <p class="cfg-note" id="cfg-note" hidden>Page en cours de mise en place : les liens de téléchargement et Discord arrivent.</p>
+        <p class="cfg-note" id="cfg-note" hidden>Le lien de téléchargement n'est pas encore configuré.</p>
       </div>
 
       <div class="mock" role="img" aria-label="Aperçu de l'application BoostPC en cours de boost, avec le journal des optimisations appliquées">
@@ -258,14 +258,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 </footer>
 
 <script>
-  // Lien direct vers l'installateur BoostPC sur GitHub Releases
+  // Lien direct vers le fichier d'installation
   var DOWNLOAD_URL = "https://github.com/Youcef597/Youcef597.github.io/releases/latest/download/BoostPC-Setup.exe";
 
-  // Remplace cette valeur par le lien d'invitation de ton serveur Discord
+  // Ajoute ton invitation Discord ici quand tu l'auras
   var DISCORD_URL = "";
 
   function wire(selector, url) {
     var ok = typeof url === "string" && /^https:\/\//.test(url);
+
     document.querySelectorAll(selector).forEach(function (a) {
       if (ok) {
         a.setAttribute("href", url);
@@ -275,17 +276,18 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         a.setAttribute("aria-disabled", "true");
       }
     });
+
     return ok;
   }
 
-  var d1 = wire(".js-download", DOWNLOAD_URL);
-  var d2 = wire(".js-discord", DISCORD_URL);
+  // Les deux boutons de téléchargement utilisent le même lien direct
+  var downloadReady = wire(".js-download", DOWNLOAD_URL);
 
-  if (!d1 || !d2) {
-    document.getElementById("cfg-note").hidden = false;
-  } else {
-    document.getElementById("cfg-note").hidden = true;
-  }
+  // Les boutons Discord restent désactivés tant que le lien n'est pas ajouté
+  wire(".js-discord", DISCORD_URL);
+
+  // Le message concerne uniquement le téléchargement
+  document.getElementById("cfg-note").hidden = downloadReady;
 </script>
 
 </body>
