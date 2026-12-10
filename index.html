@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="BoostPC : boost temporaire de votre PC Windows pour les jeux vidéo. Tout est remis comme avant à l'arrêt.">
+<title>BoostPC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Concept : une console de jeu sombre. Texte à gauche, l'appli réelle à droite, tout le reste en lignes lisibles. */
+:root {
+  --bg: #0a0d13;
+  --bg-2: #0f141d;
+  --panel: #131a26;
+  --line: #232c3f;
+  --fg: #e8edf6;
+  --muted: #93a0b8;
+  --accent: #22d3ee;
+  --accent-ink: #04141a;
+  --violet: #7c83ff;
+  --ok: #34d399;
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 20; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: .2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* ----- En-tête ----- */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: rgba(10, 13, 19, .86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 62px; }
+.logo { display: flex; align-items: center; gap: 10px; font: 700 20px var(--font-display); text-decoration: none; letter-spacing: .5px; }
+.logo svg { width: 22px; height: 22px; color: var(--accent); filter: drop-shadow(0 0 8px rgba(34, 211, 238, .7)); }
+.nav { display: flex; align-items: center; gap: 26px; }
+.nav a.link { color: var(--muted); text-decoration: none; font-size: 15px; }
+.nav a.link:hover { color: var(--fg); }
+@media (max-width: 720px) { .nav a.link { display: none; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 10px; padding: 13px 22px; font: 600 15px var(--font-body); text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .12s, background .15s, border-color .15s; }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { background: #5be3f5; }
+.btn.ghost { border-color: var(--line); color: var(--fg); background: transparent; }
+.btn.ghost:hover { border-color: var(--muted); }
+.btn.small { padding: 9px 16px; font-size: 14px; }
+.btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+.btn svg { width: 18px; height: 18px; }
+
+/* ----- Hero ----- */
+.hero { background: radial-gradient(900px 420px at 85% 0%, rgba(34, 211, 238, .10), transparent 60%), var(--bg); padding-block: 72px 80px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; }
+@media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } .hero { padding-block: 48px 56px; } }
+.eyebrow { font: 500 13px var(--font-mono); color: var(--accent); letter-spacing: 1.4px; text-transform: uppercase; margin: 0 0 18px; }
+.hero h1 { font-size: clamp(40px, 6.4vw, 68px); font-weight: 700; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.lead { color: var(--muted); font-size: 18px; max-width: 520px; margin: 22px 0 32px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.fine { color: var(--muted); font-size: 13.5px; margin: 18px 0 0; max-width: 520px; }
+.cfg-note { color: #fbbf24; font-size: 13px; margin: 12px 0 0; }
+.cfg-note[hidden] { display: none; }
+
+/* Maquette de l'appli */
+.mock { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(34, 211, 238, .06); }
+.mock-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--bg-2); font: 600 14px var(--font-display); }
+.pill { font: 500 12px var(--font-body); padding: 3px 10px; border-radius: 999px; background: rgba(52, 211, 153, .14); color: var(--ok); border: 1px solid rgba(52, 211, 153, .35); }
+.mock-body { display: flex; align-items: center; gap: 22px; padding: 22px 20px 8px; }
+.orb { flex: none; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center; border: 3px solid var(--accent); color: var(--accent); background: radial-gradient(circle at 50% 35%, #172233, #0a0d13); box-shadow: 0 0 0 6px rgba(34, 211, 238, .08), 0 0 36px rgba(34, 211, 238, .35); animation: pulse 2.6s ease-in-out infinite; }
+.orb svg { width: 40px; height: 40px; filter: drop-shadow(0 0 8px var(--accent)); }
+@keyframes pulse { 50% { box-shadow: 0 0 0 10px rgba(34, 211, 238, .04), 0 0 52px rgba(34, 211, 238, .5); } }
+@media (prefers-reduced-motion: reduce) { .orb { animation: none; } html { scroll-behavior: auto; } }
+.mock-title { font: 700 22px var(--font-display); }
+.timer { font: 500 22px var(--font-mono); color: var(--accent); letter-spacing: 2px; margin-top: 4px; }
+.log { list-style: none; margin: 0; padding: 14px 20px 20px; display: grid; gap: 6px; font: 400 12.5px/1.5 var(--font-mono); }
+.log li { display: flex; gap: 10px; }
+.log time { color: var(--muted); flex: none; }
+.mock-cap { margin: 0; padding: 10px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; background: var(--bg-2); }
+
+/* ----- Sections ----- */
+section { padding-block: 84px; }
+section.alt { background: var(--bg-2); border-block: 1px solid var(--line); }
+@media (max-width: 720px) { section { padding-block: 56px; } }
+.sec-head { max-width: 640px; margin-bottom: 40px; }
+.sec-head h2 { font-size: clamp(28px, 4vw, 40px); }
+.sec-head p { color: var(--muted); margin: 14px 0 0; }
+
+/* Ce qui change / retour à la normale */
+.rows { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
+.row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.7fr) minmax(0, 1.3fr); gap: 24px; padding: 20px 24px; border-top: 1px solid var(--line); align-items: start; }
+.row:first-child { border-top: 0; }
+.row.head { background: var(--bg-2); font: 500 12px var(--font-mono); letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); padding-block: 12px; }
+.row h3 { font-size: 18px; }
+.row p { margin: 0; color: var(--muted); font-size: 15px; }
+.row .back { color: var(--ok); font-size: 15px; }
+.row .opt { font: 500 11px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--violet); margin-left: 8px; vertical-align: 2px; }
+@media (max-width: 760px) {
+  .row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 18px; }
+  .row.head { display: none; }
+  .row .back::before { content: "À l'arrêt : "; color: var(--muted); }
+}
+
+/* Étapes */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+@media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+.steps li { counter-increment: s; border-top: 2px solid var(--accent); padding-top: 18px; }
+.steps li::before { content: counter(s, decimal-leading-zero); font: 500 13px var(--font-mono); color: var(--accent); display: block; margin-bottom: 10px; }
+.steps h3 { font-size: 19px; margin-bottom: 8px; }
+.steps p { margin: 0; color: var(--muted); font-size: 15px; }
+.steps kbd { font: 500 13px var(--font-mono); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; }
+
+/* FAQ */
+.faq { max-width: 780px; display: grid; gap: 10px; }
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+summary { cursor: pointer; padding: 18px 22px; font: 600 17px var(--font-display); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 400 22px var(--font-mono); color: var(--accent); flex: none; }
+details[open] summary::after { content: "−"; }
+details p { margin: 0; padding: 0 22px 20px; color: var(--muted); }
+
+/* Appel final */
+.final { text-align: left; }
+.final .box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; border: 1px solid var(--line); border-radius: 18px; padding: 40px; background: linear-gradient(120deg, rgba(34, 211, 238, .08), rgba(124, 131, 255, .05)), var(--panel); }
+.final h2 { font-size: clamp(26px, 3.6vw, 36px); max-width: 520px; }
+.final p { color: var(--muted); margin: 10px 0 0; max-width: 520px; }
+@media (max-width: 560px) { .final .box { padding: 26px 20px; } }
+
+footer { border-top: 1px solid var(--line); padding-block: 30px calc(30px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="BoostPC, haut de page">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2 4.5 13.6c-.4.5 0 1.2.6 1.2h5.1l-1.4 6.5c-.2.9 1 1.4 1.6.6l8.7-11.6c.4-.5 0-1.2-.6-1.2h-5.1l1.4-6.5c.2-.9-1-1.4-1.6-.6Z"/></svg>
+      BoostPC
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="link" href="#fonctionnement">Fonctionnement</a>
+      <a class="link" href="#installation">Installation</a>
+      <a class="link" href="#faq">FAQ</a>
+      <a class="btn ghost small js-discord" href="#" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Boost temporaire pour Windows</p>
+        <h1>Plus de FPS, <em>le temps d'une partie.</em></h1>
+        <p class="lead">BoostPC libère ressources et priorités de votre PC avant de jouer, puis remet tout comme avant quand vous arrêtez. Rien de permanent, rien à défaire à la main.</p>
+        <div class="cta">
+          <a class="btn primary js-download" href="#" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+            Télécharger pour Windows
+          </a>
+          <a class="btn ghost js-discord" href="#" target="_blank" rel="noopener">Obtenir une clé sur Discord</a>
+        </div>
+        <p class="fine">Windows 10 et 11. Chaque licence est une clé à activer dans l'application, à obtenir sur notre Discord.</p>
+        <p class="cfg-note" id="cfg-note" hidden>Page en cours de mise en place : les liens de téléchargement et Discord arrivent.</p>
+      </div>
+
+      <div class="mock" role="img" aria-label="Aperçu de l'application BoostPC en cours de boost, avec le journal des optimisations appliquées">
+        <div class="mock-bar"><span>BoostPC</span><span class="pill">Licence à vie</span></div>
+        <div class="mock-body">
+          <div class="orb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2 4.5 13.6c-.4.5 0 1.2.6 1.2h5.1l-1.4 6.5c-.2.9 1 1.4 1.6.6l8.7-11.6c.4-.5 0-1.2-.6-1.2h-5.1l1.4-6.5c.2-.9-1-1.4-1.6-.6Z"/></svg></div>
+          <div>
+            <div class="mock-title">Boost actif</div>
+            <div class="timer">00:42:17</div>
+          </div>
+        </div>
+        <ul class="log">
+          <li><time>21:02:11</time><span>Plan d'alimentation : hautes performances activé.</span></li>
+          <li><time>21:02:12</time><span>Mode Jeu Windows activé, enregistrement en arrière-plan désactivé.</span></li>
+          <li><time>21:02:14</time><span>3 application(s) de fond fermée(s) (relancées à la fin du boost).</span></li>
+          <li><time>21:02:15</time><span>Fichiers temporaires : 214 supprimés (380 Mo).</span></li>
+        </ul>
+        <p class="mock-cap">Exemple de journal affiché pendant un boost.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="fonctionnement">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Ce que change le boost, et ce qui revient à la normale</h2>
+        <p>Chaque réglage est mémorisé avant d'être modifié. Quand vous arrêtez le boost, ou si l'application se ferme, tout est remis dans son état d'origine.</p>
+      </div>
+      <div class="rows">
+        <div class="row head"><span>Réglage</span><span>Ce qu'il fait</span><span>À l'arrêt</span></div>
+        <div class="row"><h3>Plan d'alimentation</h3><p>Passe Windows en « hautes performances » pour que le processeur ne ralentisse pas en pleine partie.</p><span class="back">Votre plan d'origine est rétabli.</span></div>
+        <div class="row"><h3>Mode Jeu Windows</h3><p>Active le Mode Jeu et coupe l'enregistrement vidéo Xbox en arrière-plan, qui consomme des ressources.</p><span class="back">Réglages d'origine restaurés.</span></div>
+        <div class="row"><h3>Applis de fond</h3><p>Ferme celles que vous choisissez : OneDrive, Teams, Spotify, Dropbox, Adobe… Jamais de processus système.</p><span class="back">Elles sont relancées automatiquement.</span></div>
+        <div class="row"><h3>Fichiers temporaires</h3><p>Supprime uniquement les fichiers temporaires vieux de plus d'une heure, jamais ceux en cours d'utilisation.</p><span class="back">Rien à restaurer : ce sont des déchets.</span></div>
+        <div class="row"><h3>Priorité du jeu <span class="opt">Option</span></h3><p>Donne la priorité processeur à votre jeu. Désactivée automatiquement si un anti-triche est détecté.</p><span class="back">Priorité normale rétablie.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="installation" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><h2>Prêt en quatre étapes</h2></div>
+      <ol class="steps">
+        <li><h3>Télécharger</h3><p>Récupérez <b>BoostPC-Setup.exe</b> avec le bouton de téléchargement.</p></li>
+        <li><h3>Installer</h3><p>Lancez le fichier. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur <kbd>Informations complémentaires</kbd> puis <kbd>Exécuter quand même</kbd>.</p></li>
+        <li><h3>Activer votre clé</h3><p>Créez votre compte avec votre e-mail, un mot de passe et la clé reçue sur Discord.</p></li>
+        <li><h3>Booster</h3><p>Choisissez votre jeu, cliquez sur <kbd>BOOST</kbd>, jouez. Cliquez sur <kbd>ARRÊTER</kbd> en fin de session.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head"><h2>Questions fréquentes</h2></div>
+      <div class="faq">
+        <details><summary>Combien de FPS vais-je gagner ?</summary><p>Ça dépend de votre PC. BoostPC aide surtout quand des applications tournent en fond et ralentissent le jeu. Sur un PC déjà propre, le gain peut être faible. Nous ne promettons aucun chiffre précis.</p></details>
+        <details><summary>Est-ce compatible avec les jeux à anti-triche ?</summary><p>BoostPC ne modifie pas votre jeu et n'y injecte rien. La seule option qui touche au processus du jeu, la priorité processeur, est désactivée par défaut et ignorée automatiquement dès qu'un anti-triche courant est détecté (Vanguard, EasyAntiCheat, BattlEye, FACEIT).</p></details>
+        <details><summary>Que se passe-t-il si l'application plante ou si je l'éteins ?</summary><p>Les réglages sont enregistrés avant d'être modifiés. À la fermeture de l'application, ou au prochain lancement après un plantage, ils sont remis à leur état d'origine.</p></details>
+        <details><summary>Puis-je utiliser ma licence sur plusieurs PC ?</summary><p>Une licence est liée à un seul PC. Si vous changez de PC ou de composant important, demandez une réinitialisation sur Discord.</p></details>
+        <details><summary>Quelles données sont enregistrées ?</summary><p>Votre adresse e-mail, votre mot de passe (stocké sous forme hachée, donc illisible) et une empreinte de votre PC pour lier la licence. Aucun de vos fichiers n'est lu ni envoyé.</p></details>
+        <details><summary>Pourquoi Windows affiche-t-il un avertissement à l'installation ?</summary><p>L'application n'est pas encore signée avec un certificat payant, ce qui déclenche l'écran SmartScreen pour tout nouveau logiciel. Cliquez sur « Informations complémentaires » puis « Exécuter quand même ».</p></details>
+        <details><summary>Comment obtenir une clé ?</summary><p>Sur notre serveur Discord. Le bot génère votre clé de licence, que vous saisissez à la création de votre compte.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final alt">
+    <div class="wrap">
+      <div class="box">
+        <div>
+          <h2>Prêt à jouer sans ralentissements ?</h2>
+          <p>Téléchargez BoostPC, récupérez votre clé sur Discord et lancez votre première session.</p>
+        </div>
+        <div class="cta">
+          <a class="btn primary js-download" href="#" rel="noopener">Télécharger</a>
+          <a class="btn ghost js-discord" href="#" target="_blank" rel="noopener">Rejoindre le Discord</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>BoostPC pour Windows 10 et 11</span>
+    <span>Les gains de performances varient selon la machine.</span>
+  </div>
+</footer>
+
+<script>
+  // ====== À REMPLIR : vos deux liens ======
+  var DOWNLOAD_URL = "";   // lien direct vers BoostPC-Setup.exe, par exemple "https://.../BoostPC-Setup.exe"
+  var DISCORD_URL  = "";   // invitation à votre serveur, par exemple "https://discord.gg/xxxxxx"
+  // ========================================
+
+  function wire(selector, url) {
+    var ok = typeof url === "string" && /^https:\/\//.test(url);
+    document.querySelectorAll(selector).forEach(function (a) {
+      if (ok) { a.setAttribute("href", url); a.removeAttribute("aria-disabled"); }
+      else { a.setAttribute("href", "#top"); a.setAttribute("aria-disabled", "true"); }
+    });
+    return ok;
+  }
+  var d1 = wire(".js-download", DOWNLOAD_URL);
+  var d2 = wire(".js-discord", DISCORD_URL);
+  if (!d1 || !d2) document.getElementById("cfg-note").hidden = false;
+</script>
+
+</body>
+</html>
