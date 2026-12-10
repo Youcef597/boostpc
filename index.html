@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -9,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Concept : une console de jeu sombre. Texte à gauche, l'appli réelle à droite, tout le reste en lignes lisibles. */
 :root {
   --bg: #0a0d13;
   --bg-2: #0f141d;
@@ -41,7 +41,6 @@ a { color: inherit; }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: .2px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-/* ----- En-tête ----- */
 .top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: rgba(10, 13, 19, .86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 62px; }
 .logo { display: flex; align-items: center; gap: 10px; font: 700 20px var(--font-display); text-decoration: none; letter-spacing: .5px; }
@@ -61,7 +60,6 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; tex
 .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 .btn svg { width: 18px; height: 18px; }
 
-/* ----- Hero ----- */
 .hero { background: radial-gradient(900px 420px at 85% 0%, rgba(34, 211, 238, .10), transparent 60%), var(--bg); padding-block: 72px 80px; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: center; }
 @media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; } .hero { padding-block: 48px 56px; } }
@@ -74,7 +72,6 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; tex
 .cfg-note { color: #fbbf24; font-size: 13px; margin: 12px 0 0; }
 .cfg-note[hidden] { display: none; }
 
-/* Maquette de l'appli */
 .mock { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(34, 211, 238, .06); }
 .mock-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--bg-2); font: 600 14px var(--font-display); }
 .pill { font: 500 12px var(--font-body); padding: 3px 10px; border-radius: 999px; background: rgba(52, 211, 153, .14); color: var(--ok); border: 1px solid rgba(52, 211, 153, .35); }
@@ -90,7 +87,6 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; margin: 0; tex
 .log time { color: var(--muted); flex: none; }
 .mock-cap { margin: 0; padding: 10px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; background: var(--bg-2); }
 
-/* ----- Sections ----- */
 section { padding-block: 84px; }
 section.alt { background: var(--bg-2); border-block: 1px solid var(--line); }
 @media (max-width: 720px) { section { padding-block: 56px; } }
@@ -98,7 +94,6 @@ section.alt { background: var(--bg-2); border-block: 1px solid var(--line); }
 .sec-head h2 { font-size: clamp(28px, 4vw, 40px); }
 .sec-head p { color: var(--muted); margin: 14px 0 0; }
 
-/* Ce qui change / retour à la normale */
 .rows { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); }
 .row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.7fr) minmax(0, 1.3fr); gap: 24px; padding: 20px 24px; border-top: 1px solid var(--line); align-items: start; }
 .row:first-child { border-top: 0; }
@@ -113,7 +108,6 @@ section.alt { background: var(--bg-2); border-block: 1px solid var(--line); }
   .row .back::before { content: "À l'arrêt : "; color: var(--muted); }
 }
 
-/* Étapes */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
 @media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .steps { grid-template-columns: minmax(0, 1fr); } }
@@ -123,7 +117,6 @@ section.alt { background: var(--bg-2); border-block: 1px solid var(--line); }
 .steps p { margin: 0; color: var(--muted); font-size: 15px; }
 .steps kbd { font: 500 13px var(--font-mono); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; }
 
-/* FAQ */
 .faq { max-width: 780px; display: grid; gap: 10px; }
 details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
 summary { cursor: pointer; padding: 18px 22px; font: 600 17px var(--font-display); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
@@ -132,7 +125,6 @@ summary::after { content: "+"; font: 400 22px var(--font-mono); color: var(--acc
 details[open] summary::after { content: "−"; }
 details p { margin: 0; padding: 0 22px 20px; color: var(--muted); }
 
-/* Appel final */
 .final { text-align: left; }
 .final .box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; border: 1px solid var(--line); border-radius: 18px; padding: 40px; background: linear-gradient(120deg, rgba(34, 211, 238, .08), rgba(124, 131, 255, .05)), var(--panel); }
 .final h2 { font-size: clamp(26px, 3.6vw, 36px); max-width: 520px; }
@@ -144,7 +136,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 </style>
 </head>
 <body>
-
 
 <header class="top">
   <div class="wrap">
@@ -221,7 +212,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="sec-head"><h2>Prêt en quatre étapes</h2></div>
       <ol class="steps">
         <li><h3>Télécharger</h3><p>Récupérez <b>BoostPC-Setup.exe</b> avec le bouton de téléchargement.</p></li>
-        <li><h3>Installer</h3><p>Lancez le fichier. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur <kbd>Informations complémentaires</kbd> puis <kbd>Exécuter quand même</kbd>.</p></li>
+        <li><h3>Installer</h3><p>Lancez le fichier. Si Windows affiche « Windows a protégé votre ordinateur », vérifiez que le fichier provient bien de notre page officielle avant de poursuivre.</p></li>
         <li><h3>Activer votre clé</h3><p>Créez votre compte avec votre e-mail, un mot de passe et la clé reçue sur Discord.</p></li>
         <li><h3>Booster</h3><p>Choisissez votre jeu, cliquez sur <kbd>BOOST</kbd>, jouez. Cliquez sur <kbd>ARRÊTER</kbd> en fin de session.</p></li>
       </ol>
@@ -237,7 +228,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <details><summary>Que se passe-t-il si l'application plante ou si je l'éteins ?</summary><p>Les réglages sont enregistrés avant d'être modifiés. À la fermeture de l'application, ou au prochain lancement après un plantage, ils sont remis à leur état d'origine.</p></details>
         <details><summary>Puis-je utiliser ma licence sur plusieurs PC ?</summary><p>Une licence est liée à un seul PC. Si vous changez de PC ou de composant important, demandez une réinitialisation sur Discord.</p></details>
         <details><summary>Quelles données sont enregistrées ?</summary><p>Votre adresse e-mail, votre mot de passe (stocké sous forme hachée, donc illisible) et une empreinte de votre PC pour lier la licence. Aucun de vos fichiers n'est lu ni envoyé.</p></details>
-        <details><summary>Pourquoi Windows affiche-t-il un avertissement à l'installation ?</summary><p>L'application n'est pas encore signée avec un certificat payant, ce qui déclenche l'écran SmartScreen pour tout nouveau logiciel. Cliquez sur « Informations complémentaires » puis « Exécuter quand même ».</p></details>
+        <details><summary>Pourquoi Windows affiche-t-il un avertissement à l'installation ?</summary><p>L'application n'est pas encore signée avec un certificat payant, ce qui peut déclencher l'écran SmartScreen pour un nouveau logiciel. Téléchargez toujours le fichier depuis la page officielle et vérifiez son origine.</p></details>
         <details><summary>Comment obtenir une clé ?</summary><p>Sur notre serveur Discord. Le bot génère votre clé de licence, que vous saisissez à la création de votre compte.</p></details>
       </div>
     </div>
@@ -251,7 +242,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <p>Téléchargez BoostPC, récupérez votre clé sur Discord et lancez votre première session.</p>
         </div>
         <div class="cta">
-          <a class="btn primary js-download" href="#" rel="noopener">Télécharger</a>
+          <a class="btn primary js-download" href="#">Télécharger</a>
           <a class="btn ghost js-discord" href="#" target="_blank" rel="noopener">Rejoindre le Discord</a>
         </div>
       </div>
@@ -267,22 +258,34 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 </footer>
 
 <script>
-  // ====== À REMPLIR : vos deux liens ======
-  var DOWNLOAD_URL = "";   // lien direct vers BoostPC-Setup.exe, par exemple "https://.../BoostPC-Setup.exe"
-  var DISCORD_URL  = "";   // invitation à votre serveur, par exemple "https://discord.gg/xxxxxx"
-  // ========================================
+  // Lien direct vers l'installateur BoostPC sur GitHub Releases
+  var DOWNLOAD_URL = "https://github.com/Youcef597/Youcef597.github.io/releases/latest/download/BoostPC-Setup.exe";
+
+  // Remplace cette valeur par le lien d'invitation de ton serveur Discord
+  var DISCORD_URL = "";
 
   function wire(selector, url) {
     var ok = typeof url === "string" && /^https:\/\//.test(url);
     document.querySelectorAll(selector).forEach(function (a) {
-      if (ok) { a.setAttribute("href", url); a.removeAttribute("aria-disabled"); }
-      else { a.setAttribute("href", "#top"); a.setAttribute("aria-disabled", "true"); }
+      if (ok) {
+        a.setAttribute("href", url);
+        a.removeAttribute("aria-disabled");
+      } else {
+        a.setAttribute("href", "#top");
+        a.setAttribute("aria-disabled", "true");
+      }
     });
     return ok;
   }
+
   var d1 = wire(".js-download", DOWNLOAD_URL);
   var d2 = wire(".js-discord", DISCORD_URL);
-  if (!d1 || !d2) document.getElementById("cfg-note").hidden = false;
+
+  if (!d1 || !d2) {
+    document.getElementById("cfg-note").hidden = false;
+  } else {
+    document.getElementById("cfg-note").hidden = true;
+  }
 </script>
 
 </body>
