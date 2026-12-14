@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Connectez-vous ou créez votre compte BoostPC pour voir votre licence et télécharger l'application.">
+<title>Mon compte · BoostPC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0a0d13;
+  --bg-2: #0f141d;
+  --panel: #131a26;
+  --panel-2: #1a2232;
+  --line: #232c3f;
+  --fg: #e8edf6;
+  --muted: #93a0b8;
+  --accent: #22d3ee;
+  --accent-ink: #04141a;
+  --violet: #7c83ff;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #fb7185;
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(900px 420px at 85% 0%, rgba(34, 211, 238, .08), transparent 60%), var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(28px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-left, 0px)) 40px;
+}
+a { color: var(--accent); }
+h1, h2 { font-family: var(--font-display); margin: 0; letter-spacing: .2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.top-link { color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 22px; display: inline-flex; align-items: center; gap: 6px; }
+.top-link:hover { color: var(--fg); }
+
+.card { width: 100%; max-width: 420px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 30px 28px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.brand .logo { font-size: 22px; filter: drop-shadow(0 0 8px rgba(34, 211, 238, .7)); }
+.brand h1 { font-size: 21px; }
+.tagline { color: var(--muted); font-size: 14px; margin: 4px 0 22px; }
+
+.tabs { display: flex; gap: 6px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin-bottom: 20px; }
+.tab { flex: 1; border: 0; background: transparent; color: var(--muted); font: 600 14px var(--font-body); padding: 9px 0; border-radius: 9px; cursor: pointer; }
+.tab.active { background: var(--panel-2); color: var(--fg); }
+
+form { display: grid; gap: 14px; }
+label { display: grid; gap: 6px; font-size: 13.5px; color: var(--muted); }
+input { font: 15px var(--font-body); background: var(--bg-2); border: 1px solid var(--line); color: var(--fg); border-radius: 10px; padding: 11px 13px; }
+input:focus { border-color: var(--accent); }
+#code { text-align: center; font-size: 22px; letter-spacing: .4em; font-family: var(--font-mono); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; padding: 12px 18px; font: 600 14.5px var(--font-body); border: 1px solid var(--line); cursor: pointer; background: var(--panel-2); color: var(--fg); width: 100%; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn.primary:hover { background: #5be3f5; }
+.btn:hover { border-color: var(--muted); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.row2 { display: flex; gap: 10px; }
+.row2 .btn { font-size: 13.5px; padding: 10px; }
+
+.hint { color: var(--muted); font-size: 13px; text-align: center; margin: 16px 0 0; }
+.cf-turnstile { margin: 4px 0 2px; display: flex; justify-content: center; }
+.error { background: rgba(251, 113, 133, .12); border: 1px solid rgba(251, 113, 133, .35); color: #ffc2cb; border-radius: 10px; padding: 10px 13px; font-size: 13.5px; }
+.ok-msg { background: rgba(52, 211, 153, .12); border: 1px solid rgba(52, 211, 153, .35); color: #b7f3da; border-radius: 10px; padding: 10px 13px; font-size: 13.5px; }
+.hidden { display: none !important; }
+
+/* Tableau de bord du compte connecté */
+.acc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+.acc-email { font-size: 14px; color: var(--muted); word-break: break-all; }
+.logout { background: transparent; border: 1px solid var(--line); color: var(--muted); font-size: 12.5px; padding: 6px 11px; border-radius: 8px; cursor: pointer; flex: none; }
+.logout:hover { color: var(--fg); border-color: var(--muted); }
+
+.status { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: var(--bg-2); margin-bottom: 18px; }
+.status-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.pill { font: 600 12px var(--font-body); padding: 4px 11px; border-radius: 999px; }
+.pill.valid { background: rgba(52, 211, 153, .14); color: var(--ok); border: 1px solid rgba(52, 211, 153, .35); }
+.pill.bad { background: rgba(251, 113, 133, .14); color: var(--bad); border: 1px solid rgba(251, 113, 133, .35); }
+.status h2 { font-size: 18px; }
+.status p { margin: 0; color: var(--muted); font-size: 14px; }
+.status .big { font: 700 20px var(--font-display); color: var(--fg); margin-top: 2px; }
+
+.section-title { font: 600 13px var(--font-mono); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 22px 0 10px; }
+.key-form { display: flex; gap: 8px; }
+.key-form input { flex: 1; }
+.key-form .btn { width: auto; white-space: nowrap; }
+
+#dl-btn svg { width: 17px; height: 17px; }
+.warn-banner { background: rgba(251, 191, 36, .12); border: 1px solid rgba(251, 191, 36, .4); color: #ffe4a3; border-radius: 10px; padding: 10px 13px; font-size: 13px; margin-bottom: 16px; }
+</style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+
+<a class="top-link" href="index.html">← Retour au site</a>
+
+<!-- ============ CONNEXION / INSCRIPTION ============ -->
+<div id="view-auth" class="card">
+  <div class="brand"><span class="logo">⚡</span><h1>BoostPC</h1></div>
+  <p class="tagline">Connectez-vous pour voir votre licence et télécharger l'application.</p>
+
+  <div id="mixed-content-warning" class="warn-banner hidden">Cette page a besoin d'une adresse sécurisée (https) pour parler au serveur. Si ce message reste affiché, contactez le vendeur sur Discord.</div>
+
+  <div class="tabs" role="tablist">
+    <button id="tab-login" class="tab active" role="tab">Connexion</button>
+    <button id="tab-register" class="tab" role="tab">Créer un compte</button>
+  </div>
+
+  <form id="auth-form" autocomplete="on" novalidate>
+    <label>Adresse e-mail
+      <input id="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required>
+    </label>
+    <label>Mot de passe
+      <input id="password" type="password" autocomplete="current-password" placeholder="8 caractères minimum" required>
+    </label>
+    <label id="key-row" class="hidden">Clé d'enregistrement
+      <input id="key" type="text" autocomplete="off" spellcheck="false" placeholder="BOOST-XXXX-XXXX-XXXX-XXXX">
+    </label>
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGu_Mt4wJBOKWbXv" data-callback="onTurnstileOk" data-expired-callback="onTurnstileExpired" data-theme="dark"></div>
+    <p id="auth-error" class="error hidden" role="alert"></p>
+    <button id="auth-submit" class="btn primary" type="submit">Se connecter</button>
+  </form>
+  <p class="hint" id="auth-hint">Pas de clé ? Procurez-vous-en une auprès du vendeur sur Discord.</p>
+
+  <form id="verify-form" class="hidden" autocomplete="off" novalidate>
+    <p class="tagline">Un code à 6 chiffres vient d'être envoyé à <b id="verify-email"></b>. Valable 10 minutes. Pensez à regarder dans vos courriers indésirables.</p>
+    <label>Code de vérification
+      <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" spellcheck="false">
+    </label>
+    <p id="verify-error" class="error hidden" role="alert"></p>
+    <button id="verify-submit" class="btn primary" type="submit">Valider mon compte</button>
+    <div class="row2">
+      <button id="verify-resend" class="btn" type="button">Renvoyer le code</button>
+      <button id="verify-back" class="btn" type="button">Modifier mon e-mail</button>
+    </div>
+  </form>
+</div>
+
+<!-- ============ COMPTE CONNECTÉ ============ -->
+<div id="view-account" class="card hidden">
+  <div class="acc-row">
+    <span class="acc-email" id="acc-email"></span>
+    <button class="logout" id="logout-btn" type="button">Déconnexion</button>
+  </div>
+
+  <div class="status">
+    <div class="status-top">
+      <h2>Votre licence</h2>
+      <span class="pill" id="status-pill"></span>
+    </div>
+    <p class="big" id="status-big"></p>
+    <p id="status-detail"></p>
+  </div>
+
+  <p id="acc-error" class="error hidden" role="alert"></p>
+  <p id="acc-ok" class="ok-msg hidden" role="status"></p>
+
+  <button id="dl-btn" class="btn primary" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+    Télécharger BoostPC
+  </button>
+
+  <p class="section-title">Ajouter une clé (renouvellement)</p>
+  <div class="key-form">
+    <input id="renew-key" type="text" autocomplete="off" spellcheck="false" placeholder="BOOST-XXXX-XXXX-XXXX-XXXX">
+    <button id="renew-btn" class="btn" type="button">Ajouter</button>
+  </div>
+  <p class="hint">Le même compte sert dans l'application : installez-la et connectez-vous avec cet e-mail et ce mot de passe.</p>
+</div>
+
+<script>
+  // Adresse du serveur. En http:// depuis une page https://, le navigateur bloque la requête (contenu mixte) :
+  // le bandeau d'avertissement ci-dessus s'affiche alors automatiquement.
+  var API_URL = "http://193.70.34.25:20115";
+
+  var $ = (id) => document.getElementById(id);
+  var TOKEN_KEY = 'boostpc_web_token';
+  var resendTimer = null, pendingEmail = null, mode = 'login';
+
+  // Vérification "je suis humain" (Cloudflare Turnstile)
+  var cfToken = '';
+  function onTurnstileOk(token) { cfToken = token; }
+  function onTurnstileExpired() { cfToken = ''; }
+  function resetTurnstile() {
+    cfToken = '';
+    if (window.turnstile) { try { turnstile.reset(); } catch (e) {} }
+  }
+
+  if (location.protocol === 'https:' && API_URL.indexOf('http://') === 0) {
+    $('mixed-content-warning').classList.remove('hidden');
+  }
+
+  function showError(el, msg) { el.textContent = msg || ''; el.classList.toggle('hidden', !msg); }
+  function showOk(el, msg) { el.textContent = msg || ''; el.classList.toggle('hidden', !msg); }
+
+  async function api(path, opts) {
+    opts = opts || {};
+    var headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+    var token = localStorage.getItem(TOKEN_KEY);
+    if (token && !opts.noAuth) headers.Authorization = 'Bearer ' + token;
+    var res;
+    try {
+      res = await fetch(API_URL + path, { method: opts.method || 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
+    } catch (e) {
+      return { ok: false, status: 0, data: { error: 'Impossible de joindre le serveur. Vérifiez votre connexion, ou réessayez plus tard.' } };
+    }
+    var data = {};
+    try { data = await res.json(); } catch (e) {}
+    return { ok: res.ok, status: res.status, data: data };
+  }
+
+  // ---------- Connexion / inscription ----------
+  function setMode(m) {
+    mode = m;
+    $('tab-login').classList.toggle('active', m === 'login');
+    $('tab-register').classList.toggle('active', m === 'register');
+    $('key-row').classList.toggle('hidden', m !== 'register');
+    $('password').setAttribute('autocomplete', m === 'login' ? 'current-password' : 'new-password');
+    $('auth-submit').textContent = m === 'login' ? 'Se connecter' : 'Créer mon compte';
+    $('auth-hint').textContent = m === 'login' ? 'Pas de compte ? Créez-en un avec votre clé reçue sur Discord.' : 'Pas de clé ? Procurez-vous-en une auprès du vendeur sur Discord.';
+    showError($('auth-error'), '');
+  }
+  $('tab-login').onclick = () => setMode('login');
+  $('tab-register').onclick = () => setMode('register');
+
+  $('auth-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showError($('auth-error'), '');
+    var email = $('email').value.trim(), password = $('password').value, key = $('key').value.trim();
+    if (!email || !password || (mode === 'register' && !key)) return showError($('auth-error'), 'Remplissez tous les champs.');
+    if (!cfToken) return showError($('auth-error'), 'Patientez le temps de la vérification anti-robot, puis réessayez.');
+    var btn = $('auth-submit');
+    btn.disabled = true;
+    var res = mode === 'login'
+      ? await api('/api/web/login', { method: 'POST', noAuth: true, body: { email: email, password: password, cfToken: cfToken } })
+      : await api('/api/web/register/start', { method: 'POST', noAuth: true, body: { email: email, password: password, key: key, cfToken: cfToken } });
+    btn.disabled = false;
+    resetTurnstile();
+    if (!res.ok) return showError($('auth-error'), res.data.error || 'Une erreur est survenue.');
+    if (mode === 'register' && res.status === 202) return showVerify(res.data.email, res.data.resendIn);
+    $('password').value = ''; $('key').value = '';
+    enter(res.data.token);
+  });
+
+  function startResendCountdown(seconds) {
+    clearInterval(resendTimer);
+    var btn = $('verify-resend'), left = Math.max(0, Number(seconds) || 0);
+    var paint = () => { btn.disabled = left > 0; btn.textContent = left > 0 ? 'Renvoyer le code (' + left + ' s)' : 'Renvoyer le code'; };
+    paint();
+    if (left <= 0) return;
+    resendTimer = setInterval(() => { left -= 1; paint(); if (left <= 0) clearInterval(resendTimer); }, 1000);
+  }
+  function showVerify(email, resendIn) {
+    pendingEmail = email;
+    $('verify-email').textContent = email;
+    $('auth-form').classList.add('hidden');
+    document.querySelector('.tabs').classList.add('hidden');
+    $('auth-hint').classList.add('hidden');
+    $('verify-form').classList.remove('hidden');
+    showError($('verify-error'), '');
+    $('code').value = '';
+    $('code').focus();
+    startResendCountdown(resendIn);
+  }
+  function hideVerify() {
+    clearInterval(resendTimer);
+    $('verify-form').classList.add('hidden');
+    $('auth-form').classList.remove('hidden');
+    document.querySelector('.tabs').classList.remove('hidden');
+    $('auth-hint').classList.remove('hidden');
+  }
+  $('code').addEventListener('input', () => { $('code').value = $('code').value.replace(/\D/g, '').slice(0, 6); });
+  $('verify-back').onclick = () => { hideVerify(); setMode('register'); };
+  $('verify-resend').onclick = async () => {
+    showError($('verify-error'), '');
+    var res = await api('/api/web/register/resend', { method: 'POST', noAuth: true, body: { email: pendingEmail } });
+    if (res.ok) { startResendCountdown(res.data.resendIn); return; }
+    if (res.data.restart) { hideVerify(); setMode('register'); return showError($('auth-error'), res.data.error); }
+    showError($('verify-error'), res.data.error);
+  };
+  $('verify-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    var code = $('code').value.trim();
+    showError($('verify-error'), '');
+    if (!/^\d{6}$/.test(code)) return showError($('verify-error'), 'Saisissez le code à 6 chiffres reçu par e-mail.');
+    var btn = $('verify-submit');
+    btn.disabled = true;
+    var res = await api('/api/web/register/verify', { method: 'POST', noAuth: true, body: { email: pendingEmail, code: code } });
+    btn.disabled = false;
+    if (!res.ok && res.data.restart) { hideVerify(); setMode('register'); return showError($('auth-error'), res.data.error); }
+    if (!res.ok) return showError($('verify-error'), res.data.error);
+    hideVerify();
+    $('password').value = ''; $('key').value = '';
+    enter(res.data.token);
+  });
+
+  // ---------- Compte connecté ----------
+  function fmtDate(ts) {
+    return new Date(ts * 1000).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function paintLicense(email, license) {
+    $('acc-email').textContent = email;
+    var pill = $('status-pill'), big = $('status-big'), detail = $('status-detail');
+    pill.classList.remove('valid', 'bad');
+    if (license.valid) {
+      pill.textContent = 'Active';
+      pill.classList.add('valid');
+      if (license.lifetime) { big.textContent = 'Licence à vie'; detail.textContent = 'Aucune date d\'expiration.'; }
+      else { big.textContent = 'Expire le ' + fmtDate(license.expiresAt); detail.textContent = (license.daysLeft != null ? license.daysLeft + ' jour(s) restant(s).' : ''); }
+      $('dl-btn').disabled = false;
+    } else {
+      pill.textContent = 'Inactive';
+      pill.classList.add('bad');
+      var reasons = { expired: 'Votre licence a expiré.', revoked: 'Votre clé a été révoquée.', banned: 'Ce compte est suspendu.', maintenance: 'Le service est en maintenance.', no_license: 'Aucune clé active sur ce compte.' };
+      big.textContent = reasons[license.reason] || 'Licence invalide.';
+      detail.textContent = license.reason === 'no_license' ? 'Ajoutez une clé ci-dessous pour l\'activer.' : 'Ajoutez une nouvelle clé ci-dessous si besoin.';
+      $('dl-btn').disabled = true;
+    }
+  }
+  async function refreshStatus() {
+    var res = await api('/api/web/status');
+    if (!res.ok) { if (res.status === 401) logout(); return; }
+    paintLicense(res.data.email, res.data.license);
+  }
+  function enter(token) {
+    localStorage.setItem(TOKEN_KEY, token);
+    $('view-auth').classList.add('hidden');
+    $('view-account').classList.remove('hidden');
+    showError($('acc-error'), ''); showOk($('acc-ok'), '');
+    refreshStatus();
+  }
+  function logout() {
+    localStorage.removeItem(TOKEN_KEY);
+    $('view-account').classList.add('hidden');
+    $('view-auth').classList.remove('hidden');
+    $('email').value = ''; $('password').value = '';
+  }
+  $('logout-btn').onclick = logout;
+
+  $('dl-btn').onclick = async () => {
+    showError($('acc-error'), '');
+    var btn = $('dl-btn');
+    btn.disabled = true;
+    var res = await api('/api/web/download');
+    btn.disabled = false;
+    if (!res.ok) { showError($('acc-error'), res.data.error || 'Téléchargement impossible.'); if (res.data.license) paintLicense($('acc-email').textContent, res.data.license); return; }
+    window.location.href = res.data.url;
+  };
+
+  $('renew-btn').onclick = async () => {
+    var key = $('renew-key').value.trim();
+    showError($('acc-error'), ''); showOk($('acc-ok'), '');
+    if (!key) return showError($('acc-error'), 'Saisissez une clé.');
+    var btn = $('renew-btn');
+    btn.disabled = true;
+    var res = await api('/api/web/redeem', { method: 'POST', body: { key: key } });
+    btn.disabled = false;
+    if (!res.ok) return showError($('acc-error'), res.data.error || 'Clé invalide.');
+    $('renew-key').value = '';
+    showOk($('acc-ok'), 'Clé ajoutée : votre licence est à jour.');
+    paintLicense($('acc-email').textContent, res.data.license);
+  };
+
+  // Reprise automatique si déjà connecté
+  (function () {
+    var token = localStorage.getItem(TOKEN_KEY);
+    if (token) enter(token);
+  })();
+</script>
+
+</body>
+</html>
